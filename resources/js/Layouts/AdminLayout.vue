@@ -57,6 +57,16 @@ const logout = () => {
                     </Link>
 
                     <Link
+                        :href="route('admin.inventory.index')"
+                        class="flex items-center justify-between px-3 py-2.5 rounded-lg transition"
+                        :class="route().current('admin.inventory.*')
+                            ? 'bg-amber-500 text-slate-950 font-semibold'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'"
+                    >
+                        <span>Inventario</span>
+                    </Link>
+
+                    <Link
                         :href="route('admin.settings.edit')"
                         class="flex items-center justify-between px-3 py-2.5 rounded-lg transition"
                         :class="route().current('admin.settings.*')

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\Auth\AdminAuthenticatedSessionController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\InventoryMovementController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\StoreSettingController;
 use Illuminate\Support\Facades\Route;
@@ -57,5 +58,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/productos/{product}', [ProductController::class, 'update'])->name('products.update');
         Route::patch('/productos/{product}/estado', [ProductController::class, 'toggleStatus'])->name('products.toggle-status');
         Route::delete('/productos/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+
+        // Inventario y movimientos
+        Route::get('/inventario', [InventoryMovementController::class, 'index'])->name('inventory.index');
+        Route::post('/inventario/movimientos', [InventoryMovementController::class, 'store'])->name('inventory.movements.store');
     });
 });
