@@ -5,6 +5,7 @@ import { Link, usePage, router } from '@inertiajs/vue3';
 const page = usePage();
 
 const adminUser = computed(() => page.props.auth?.admin ?? null);
+const storeSetting = computed(() => page.props.storeSetting ?? null);
 const flashSuccess = computed(() => page.props.flash?.success ?? null);
 const flashError = computed(() => page.props.flash?.error ?? null);
 
@@ -15,19 +16,56 @@ const logout = () => {
 
 <template>
     <div class="min-h-screen bg-slate-100 text-slate-800 flex flex-col md:flex-row">
-        <!-- Menú lateral -->
         <aside class="w-full md:w-64 bg-slate-900 text-slate-100 flex flex-col justify-between shrink-0">
             <div>
-                <div class="px-6 py-5 border-b border-slate-800">
-                    <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">
-                        Panel Privado
-                    </span>
-                    <h2 class="text-lg font-bold text-white mt-1">
-                        Almacén de Ropa
-                    </h2>
+                <div class="px-6 py-5 border-b border-slate-800 flex items-center gap-3">
+                    <img
+                        v-if="storeSetting?.logo_url"
+                        :src="storeSetting.logo_url"
+                        alt="Logo"
+                        class="w-10 h-10 rounded-lg object-cover bg-white p-0.5 shrink-0"
+                    />
+                    <div class="min-w-0">
+                        <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold block">
+                            Panel Privado
+                        </span>
+                        <h2 class="text-base font-bold text-white truncate">
+                            {{ storeSetting?.trade_name || 'Almacén de Ropa' }}
+                        </h2>
+                    </div>
                 </div>
 
                 <nav class="p-4 space-y-1 text-sm">
+                    <Link
+                        :href="route('admin.categories.index')"
+                        class="flex items-center justify-between px-3 py-2.5 rounded-lg transition"
+                        :class="route().current('admin.categories.*')
+                            ? 'bg-amber-500 text-slate-950 font-semibold'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'"
+                    >
+                        <span>Categorías</span>
+                    </Link>
+
+                    <Link
+                        :href="route('admin.products.index')"
+                        class="flex items-center justify-between px-3 py-2.5 rounded-lg transition"
+                        :class="route().current('admin.products.*')
+                            ? 'bg-amber-500 text-slate-950 font-semibold'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'"
+                    >
+                        <span>Productos</span>
+                    </Link>
+
+                    <Link
+                        :href="route('admin.settings.edit')"
+                        class="flex items-center justify-between px-3 py-2.5 rounded-lg transition"
+                        :class="route().current('admin.settings.*')
+                            ? 'bg-amber-500 text-slate-950 font-semibold'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'"
+                    >
+                        <span>Configuración Almacén</span>
+                    </Link>
+
                     <Link
                         :href="route('admin.profile.edit')"
                         class="flex items-center justify-between px-3 py-2.5 rounded-lg transition"
@@ -36,15 +74,7 @@ const logout = () => {
                             : 'text-slate-300 hover:bg-slate-800 hover:text-white'"
                     >
                         <span>Usuario y Perfil</span>
-                        <span class="text-xs opacity-80">Admin</span>
                     </Link>
-
-                    <div class="pt-4 mt-4 border-t border-slate-800 px-3 text-xs uppercase tracking-wider text-slate-500">
-                        Próximos módulos
-                    </div>
-                    <div class="px-3 py-2 text-xs text-slate-400">
-                        Configuración, Categorías, Productos, Inventario, Pedidos y Facturación se habilitarán en sus fases correspondientes.
-                    </div>
                 </nav>
             </div>
 
@@ -64,7 +94,6 @@ const logout = () => {
             </div>
         </aside>
 
-        <!-- Contenido principal -->
         <div class="flex-1 flex flex-col min-w-0">
             <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
                 <slot name="header">
@@ -79,7 +108,7 @@ const logout = () => {
                 </Link>
             </header>
 
-            <main class="flex-1 p-6 max-w-5xl w-full mx-auto space-y-6">
+            <main class="flex-1 p-6 max-w-6xl w-full mx-auto space-y-6">
                 <div
                     v-if="flashSuccess"
                     class="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800"
