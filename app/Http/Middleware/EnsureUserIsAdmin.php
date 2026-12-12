@@ -11,24 +11,14 @@ class EnsureUserIsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::guard('customer')->check()) {
-            abort(403, 'Acceso denegado: los clientes no tienen permisos administrativos.');
-        }
+        $admin = Auth::guard('web')->user();
 
-        $user = $request->user('web');
-
-        if (! $user) {
+        if (! $admin) {
             return redirect()->route('admin.login');
         }
 
-        if (! $user->isAdmin()) {
-            Auth::guard('web')->logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()
-                ->route('admin.login')
-                ->withErrors(['email' => 'Tu cuenta no está activa o no tiene permisos de administrador.']);
+        if (! $admin->isAdmin()) {
+            abort(403, 'Acceso denegado: tu cuenta no tiene permisos de administrador.');
         }
 
         return $next($request);

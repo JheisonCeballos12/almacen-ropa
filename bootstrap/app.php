@@ -31,6 +31,14 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return route('store.login');
         });
+
+        $middleware->redirectUsersTo(function (Request $request) {
+            if ($request->is('admin') || $request->is('admin/*')) {
+                return route('admin.profile.edit');
+            }
+
+            return route('home');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
