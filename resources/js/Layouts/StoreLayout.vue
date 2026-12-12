@@ -42,6 +42,9 @@ const logout = () => {
                         <Link :href="route('store.profile')" class="text-stone-700 hover:text-stone-950 font-medium">
                             {{ customer.full_name.split(' ')[0] }}
                         </Link>
+                        <Link :href="route('store.orders.index')" class="text-stone-700 hover:text-stone-950 font-medium">
+                            Mis Pedidos
+                        </Link>
                         <button
                             type="button"
                             @click="logout"
