@@ -2,6 +2,7 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import StoreLayout from '@/Layouts/StoreLayout.vue';
 
+
 const props = defineProps({
     customer: { type: Object, required: true },
 });

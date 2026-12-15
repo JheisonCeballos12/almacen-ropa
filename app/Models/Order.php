@@ -14,11 +14,9 @@ class Order extends Model
 
     public const STATUSES = [
         'pending',
-        'in_review',
-        'approved',
         'preparing',
         'ready',
-        'delivered',
+        'invoiced',
         'cancelled',
     ];
 
